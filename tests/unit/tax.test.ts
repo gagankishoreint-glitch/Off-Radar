@@ -50,13 +50,14 @@ describe('estimateNewRegimeTax', () => {
     });
 
     it('never drops take-home pay by more than the cess on the extra income', () => {
-        // Inside the rebate and surcharge relief zones, tax rises 1:1 with income and the 4% cess applies
-        // on top, so take-home can fall by at most 4% of the extra income (for example about Rs 4,000 per lakh).
-        // Outside those zones take-home must never fall.
+        // Inside the rebate and surcharge relief zones, tax and surcharge rise 1:1 with income and the 4% cess
+        // applies on top, so take-home can fall by at most 4% of any increase in gross (about Rs 4,000 per lakh).
+        // Checked on a fine grid (Rs 500 steps, Rs 0 to Rs 3 crore) so no threshold can hide a larger drop.
+        const step = 500;
         let previous = estimateNewRegimeTax(0).takeHomeInr;
-        for (let lpa = 1; lpa <= 250; lpa += 1) {
-            const takeHome = estimateNewRegimeTax(lpa * LPA).takeHomeInr;
-            expect(takeHome).toBeGreaterThanOrEqual(previous - 0.04 * LPA - 1);
+        for (let gross = step; gross <= 30_000_000; gross += step) {
+            const takeHome = estimateNewRegimeTax(gross).takeHomeInr;
+            expect(takeHome).toBeGreaterThanOrEqual(previous - 0.04 * step - 1);
             previous = takeHome;
         }
     });

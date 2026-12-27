@@ -1,3 +1,5 @@
+> **Historical snapshot.** This report records a deployment at an earlier commit. Its test and build results are not current and this file is no longer maintained. For current setup and verification, see [VERCEL_SETUP.md](VERCEL_SETUP.md) and the scripts in `package.json` (`npm run verify`).
+
 # Deployment Verification Report
 
 ## ✅ GitHub Deployment

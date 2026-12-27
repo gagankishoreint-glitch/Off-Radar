@@ -1,0 +1,44 @@
+{
+  "$comment": "Registry of third-party data sources. Each source is pinned to a commit and a git blob SHA, and must carry an allowlisted license (scripts/data/lib/license.mjs). Update a pin only after reviewing the diff.",
+  "sources": [
+    {
+      "id": "leetcode-compensation",
+      "name": "Software engineer compensation posts (parsed from LeetCode discussions)",
+      "repo": "0xku/leetcode-compensation",
+      "homepage": "https://github.com/0xku/leetcode-compensation",
+      "commit": "bee4c8fe5f5e3a4a4ee34bb3efe04feacc24ef68",
+      "commitDate": "2026-12-19",
+      "path": "data/final_data.json",
+      "blobSha": "e6bc91a2e936b69421ffd671a4cf71c17f00880e",
+      "size": 638179,
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 kutsav",
+      "parser": "leetcode-compensation",
+      "unit": "LPA",
+      "currency": "INR",
+      "enabled": true
+    }
+  ],
+  "consideredAndRejected": [
+    {
+      "repo": "JakkulaVeerababu/fresher-jobs-2027",
+      "reason": "No license file. Content is in README.md only, so reuse terms are unclear and it is not ingested."
+    },
+    {
+      "repo": "miketromba/highest-paying-software-companies",
+      "reason": "No license file (levels.fyi-derived top 500). Not ingested."
+    },
+    {
+      "repo": "ghoshsuman845/List-of-Top-Unicorn-Startups-India",
+      "reason": "No license file. Not ingested. Its list could be used as a manual reference only."
+    },
+    {
+      "repo": "Developer-RONNIE/List-of-Top-Unicorn-Startups-India",
+      "reason": "No license file. Not ingested."
+    },
+    {
+      "repo": "adva-mo/israel-tech-companies",
+      "reason": "No license file, and the data covers Israeli companies. Useful as a reference for ATS detection only."
+    }
+  ]
+}

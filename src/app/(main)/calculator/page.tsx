@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useMemo, useEffect } from 'react';
-import { COMPANIES, Company } from '@/lib/company-data';
-import { Calculator, DollarSign, Building2, Info, TrendingDown, ArrowRight, Check, AlertTriangle, Sparkles, ChevronRight, HelpCircle } from 'lucide-react';
+import { useState, useMemo } from 'react';
+import { COMPANIES } from '@/lib/company-data';
+import { Calculator, DollarSign, Building2, Info, Check, AlertTriangle, Sparkles, ChevronRight, HelpCircle } from 'lucide-react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';

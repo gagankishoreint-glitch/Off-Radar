@@ -38,3 +38,7 @@ next-env.d.ts
 
 # local build output
 build-log.txt
+
+# data pipeline working files (scripts/data)
+/scripts/data/.cache/
+/scripts/data/out/

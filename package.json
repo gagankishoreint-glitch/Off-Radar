@@ -12,6 +12,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "data:build": "node scripts/data/build.mjs",
+    "data:offline": "node scripts/data/build.mjs --offline",
+    "data:check-links": "node scripts/data/check-links.mjs",
     "verify": "npm run typecheck && npm run lint && npm run test && npm run build"
   },
   "dependencies": {

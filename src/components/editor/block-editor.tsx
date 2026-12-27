@@ -41,7 +41,7 @@ export function BlockEditor({ documentId }: BlockEditorProps) {
         })
     );
 
-    const blocks = document?.blocks || [];
+    const blocks = useMemo(() => document?.blocks ?? [], [document?.blocks]);
     const blockIds = useMemo(() => blocks.map((block) => block.id), [blocks]);
 
     function handleDragStart(event: DragStartEvent) {

@@ -2,7 +2,7 @@
 
 import { COMPANIES, TIER_TOOLTIPS } from '@/lib/company-data';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, MapPin, Building2, TrendingUp, Clock, GraduationCap, Briefcase, DollarSign, Users, Heart, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, MapPin, Building2, TrendingUp, Clock, GraduationCap, Briefcase, Users, Heart, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useUserStore } from '@/store/use-user-store';
@@ -10,6 +10,9 @@ import { cn } from '@/lib/utils';
 import { useCurrencyStore } from '@/store/use-currency-store';
 import { convertSalary, getConvertedValue, formatValue } from '@/lib/currency';
 import { renderInlineMarkdown } from '@/lib/inline-markdown';
+import { getApplyUrl, getCommunityPay, getCompanyEnrichment } from '@/lib/company-enrichment';
+import { CompanyLogo } from '@/components/companies/company-logo';
+import { CommunityPayCard } from '@/components/companies/community-pay';
 
 // ...
 
@@ -31,7 +34,9 @@ export default function CompanyDetailPage() {
         );
     }
 
-    const applyLink = company.careersUrl || `https://www.google.com/search?q=${encodeURIComponent(company.name + ' careers india')}`;
+    const enrichment = getCompanyEnrichment(company.id);
+    const communityPay = getCommunityPay(company.id);
+    const applyLink = getApplyUrl(company);
 
     const getWLBStyle = (wlb: string) => {
         switch (wlb) {
@@ -72,6 +77,7 @@ export default function CompanyDetailPage() {
                     <div className="flex flex-col md:flex-row justify-between items-start gap-6 mb-6">
                         <div className="flex-1">
                             <div className="flex items-center justify-between md:justify-start gap-4 mb-3">
+                                <CompanyLogo name={company.name} logoUrl={enrichment?.brand?.logoUrl} size={44} />
                                 <h1 className="text-3xl font-bold text-foreground flex items-center gap-3">
                                     {company.name}
                                     <span
@@ -230,6 +236,9 @@ export default function CompanyDetailPage() {
                         </div>
                     </div >
                 </div >
+
+                {/* Community-reported pay (only when the sample is large enough) */}
+                {communityPay && <CommunityPayCard pay={communityPay} currency={currency} />}
 
                 {/* Why Join */}
                 {
