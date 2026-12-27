@@ -40,14 +40,9 @@ I can see you're logged into Firebase. Here's how to connect it to Off-Radar:
 
 ## Step 2: Enable Firebase Services (3 minutes)
 
-### A. Enable Firestore Database
-1. In left sidebar, click **Firestore Database**
-2. Click **Create database**
-3. **Start in test mode** (we'll secure it later)
-4. Choose location: **asia-south1** (Mumbai)
-5. Click **Enable**
+The app does not use Cloud Firestore, so there is no database to create.
 
-### B. Enable Authentication
+### A. Enable Authentication
 1. In left sidebar, click **Authentication**
 2. Click **Get started**
 3. Click **Google** in the Sign-in providers list
@@ -55,7 +50,7 @@ I can see you're logged into Firebase. Here's how to connect it to Off-Radar:
 5. Support email: `gagankb2006@gmail.com` (your email)
 6. Click **Save**
 
-### C. Enable Email/Password (Optional)
+### B. Enable Email/Password (Optional)
 1. Still in **Authentication** → **Sign-in method**
 2. Click **Email/Password**
 3. Toggle **Enable**
@@ -102,8 +97,7 @@ I can create a `.env.local` file with placeholders, and you fill them in.
 ✅ **Google Sign-In Button** will work  
 ✅ **User Authentication** fully functional  
 ✅ **Real AI** instead of demo mode  
-✅ **Data Persistence** to Firestore  
-✅ **User Profiles** saved to cloud  
+✅ **Data saved in this browser** (localStorage)  
 
 ---
 

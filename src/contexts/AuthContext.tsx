@@ -14,6 +14,7 @@ import {
     onAuthStateChanged,
 } from 'firebase/auth';
 import { auth, isFirebaseConfigured } from '@/lib/firebase/config';
+import { toAuthError } from '@/lib/firebase/auth-errors';
 
 interface AuthContextType {
     user: User | null;
@@ -29,21 +30,18 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
-    const [loading, setLoading] = useState(true);
+    // Loading only starts true when Firebase is configured; otherwise there is nothing to wait for.
+    const [loading, setLoading] = useState(isFirebaseConfigured);
 
     useEffect(() => {
         if (!isFirebaseConfigured || !auth) {
             console.warn('[Auth] Firebase not configured - auth disabled');
-            setLoading(false);
             return;
         }
 
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             setUser(user);
             setLoading(false);
-            if (user) {
-                console.log('[Auth] User signed in:', user.email);
-            }
         });
 
         return () => unsubscribe();
@@ -61,10 +59,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         try {
             const result = await signInWithPopup(auth, provider);
-            console.log('[Auth] Google sign-in successful:', result.user.email);
-        } catch (error: any) {
-            console.error('[Auth] Google sign-in error:', error);
-            throw new Error(error.message || 'Google sign-in failed');
+            console.info('[Auth] Google sign-in successful');
+        } catch (error: unknown) {
+            console.error('[Auth] Google sign-in error:', (error as { code?: string })?.code ?? 'unknown');
+            throw toAuthError(error, 'Google sign-in failed. Please try again.');
         }
     };
 
@@ -75,10 +73,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         try {
             await signInWithEmailAndPassword(auth, email, password);
-            console.log('[Auth] Email sign-in successful');
-        } catch (error: any) {
-            console.error('[Auth] Email sign-in error:', error);
-            throw new Error(error.message || 'Sign in failed');
+            console.info('[Auth] Email sign-in successful');
+        } catch (error: unknown) {
+            console.error('[Auth] Email sign-in error:', (error as { code?: string })?.code ?? 'unknown');
+            throw toAuthError(error, 'Sign in failed. Please try again.');
         }
     };
 
@@ -89,10 +87,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         try {
             await createUserWithEmailAndPassword(auth, email, password);
-            console.log('[Auth] Email sign-up successful');
-        } catch (error: any) {
-            console.error('[Auth] Email sign-up error:', error);
-            throw new Error(error.message || 'Sign up failed');
+            console.info('[Auth] Email sign-up successful');
+        } catch (error: unknown) {
+            console.error('[Auth] Email sign-up error:', (error as { code?: string })?.code ?? 'unknown');
+            throw toAuthError(error, 'Sign up failed. Please try again.');
         }
     };
 
@@ -103,10 +101,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         try {
             await firebaseSignOut(auth);
-            console.log('[Auth] Sign out successful');
-        } catch (error: any) {
-            console.error('[Auth] Sign out error:', error);
-            throw new Error(error.message || 'Sign out failed');
+            console.info('[Auth] Sign out successful');
+        } catch (error: unknown) {
+            console.error('[Auth] Sign out error:', (error as { code?: string })?.code ?? 'unknown');
+            throw toAuthError(error, 'Sign out failed. Please try again.');
         }
     };
 

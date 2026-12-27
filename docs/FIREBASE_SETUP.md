@@ -37,13 +37,9 @@ NEXT_PUBLIC_FIREBASE_APP_ID=1:123456789:web:abc123
 
 ---
 
-## Step 3: Enable Firestore Database
+## Step 3: Firestore (not required)
 
-1. In Firebase Console, go to **Firestore Database** (left sidebar)
-2. Click **"Create database"**
-3. Choose **"Start in test mode"** (we'll secure it later)
-4. Select location: `us-central` or closest to you
-5. Click **"Enable"**
+The app does not use Cloud Firestore. Your data stays in this browser (localStorage), so you do not need to create a Firestore database. Continue to Step 4.
 
 ---
 
@@ -97,56 +93,9 @@ VERTEX_AI_MODEL=gemini-2.0-flash-exp
 
 ---
 
-## Step 7: Configure Firestore Security Rules
+## Step 7: Firestore security rules (not required)
 
-1. In Firebase Console → **Firestore Database** → **Rules** tab
-2. Replace with these rules:
-
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Helper functions
-    function isSignedIn() {
-      return request.auth != null;
-    }
-    
-    function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
-    }
-    
-    // Users can only read/write their own data
-    match /users/{userId} {
-      allow read, write: if isOwner(userId);
-    }
-    
-    match /resumes/{resumeId} {
-      allow read, write: if isOwner(resource.data.userId);
-    }
-    
-    match /offers/{offerId} {
-      allow read, write: if isOwner(resource.data.userId);
-    }
-    
-    match /chat_sessions/{sessionId} {
-      allow read, write: if isOwner(resource.data.userId);
-    }
-    
-    // Workspace pages and blocks (existing)
-    match /pages/{pageId} {
-      allow read: if true; // Public read for demo
-      allow write: if isSignedIn();
-    }
-    
-    match /blocks/{blockId} {
-      allow read: if true;
-      allow write: if isSignedIn();
-    }
-  }
-}
-```
-
-3. Click **"Publish"**
+There are no Firestore rules to publish because the app does not read or write Firestore. Continue to Step 8.
 
 ---
 
@@ -204,10 +153,6 @@ If you get JSON responses (not errors), AI is working! 🎉
 - Check `GCP_PROJECT_ID` matches your Firebase project ID
 - Ensure billing is enabled (required for Vertex AI)
 
-### "Permission denied" in Firestore
-- Check Firestore rules are published
-- Verify user is authenticated before accessing data
-
 ### Build errors
 - Run `npm install` to ensure dependencies are installed
 - Clear `.next` folder: `rm -rf .next` then rebuild
@@ -217,7 +162,6 @@ If you get JSON responses (not errors), AI is working! 🎉
 ## Cost Management
 
 ### Free Tier Limits (Monthly)
-- **Firestore**: 1GB storage, 50K reads, 20K writes, 20K deletes
 - **Vertex AI (Gemini)**: ~$0.10 for 100K characters
 - **Cloud Functions**: 2M invocations
 

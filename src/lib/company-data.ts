@@ -1188,7 +1188,7 @@ const ECE_TIER2: Company[] = [
         description: 'Automotive chips and NFC/security.',
         whyJoin: ['Automotive Tech', 'Secure IoT', 'European Culture'],
         levels: ['Internship', 'Entry Level', 'Mid Level', 'Senior'],
-        careersUrl: 'https://www.nxp.com/company/about-nxp/careers:CAREERS'
+        careersUrl: 'https://www.nxp.com/company/about-nxp/careers'
     },
     {
         id: 'bosch-ece',

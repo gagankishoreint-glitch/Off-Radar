@@ -1,9 +1,7 @@
-// Firebase Client Configuration (Browser-side)
-// This file initializes Firebase for client-side operations (Auth, Firestore listeners)
-
-import { initializeApp, getApps, FirebaseApp } from 'firebase/app';
-import { getAuth, Auth } from 'firebase/auth';
-import { getFirestore, Firestore } from 'firebase/firestore';
+// Firebase client configuration (browser). Auth only; the app keeps its data in local storage.
+import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
+import { getAuth, type Auth } from 'firebase/auth';
+import { findMissingFirebaseConfig } from './env';
 
 const firebaseConfig = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -14,38 +12,24 @@ const firebaseConfig = {
     appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-// Initialize Firebase only once (singleton pattern)
-let app: FirebaseApp;
-let auth: Auth;
-let db: Firestore;
+const missingVars = findMissingFirebaseConfig(firebaseConfig);
 
-// Check if Firebase is configured (all env vars present)
-const missingVars = Object.entries(firebaseConfig)
-    .filter(([_, value]) => value === undefined)
-    .map(([key]) => key);
+let app: FirebaseApp | null = null;
+let auth: Auth | null = null;
 
-const isFirebaseConfigured = missingVars.length === 0;
-
-if (isFirebaseConfigured) {
-    // Only initialize if not already initialized
-    if (!getApps().length) {
-        app = initializeApp(firebaseConfig);
-    } else {
-        app = getApps()[0];
+if (missingVars.length === 0) {
+    try {
+        app = getApps().length ? getApp() : initializeApp(firebaseConfig as Record<string, string>);
+        auth = getAuth(app);
+    } catch (error) {
+        // A malformed key should degrade to offline mode, not crash the whole app on import.
+        console.error('[Firebase] Initialisation failed:', error instanceof Error ? error.message : 'unknown error');
+        app = null;
+        auth = null;
     }
-
-    auth = getAuth(app);
-    db = getFirestore(app);
-    console.log('[Firebase] Initialized successfully');
-} else {
-    console.warn('[Firebase] Client configuration missing. Running in offline mode.');
-    console.warn('[Firebase] Missing variables:', missingVars);
-    if (typeof window !== 'undefined') {
-        console.log('[Firebase] Current env vars:', {
-            apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY ? 'Set' : 'Missing',
-            projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ? 'Set' : 'Missing'
-        });
-    }
+} else if (typeof window !== 'undefined') {
+    console.warn('[Firebase] Client configuration incomplete. Running without sign-in. Missing:', missingVars.join(', '));
 }
 
-export { app, auth, db, isFirebaseConfigured };
+export const isFirebaseConfigured = auth !== null;
+export { app, auth };

@@ -3,6 +3,7 @@ import { Block } from '@/types/editor';
 import { useDocumentStore } from '@/store/use-document-store';
 import { cn } from '@/lib/utils';
 import { CheckSquare, Square, ArrowRight, DollarSign } from 'lucide-react';
+import { renderInlineMarkdown } from '@/lib/inline-markdown';
 
 interface ContentBlockProps {
     block: Block;
@@ -73,11 +74,7 @@ export function ContentBlock({ block, documentId, readOnly = false }: ContentBlo
                     onInput={handleChange}
                 >
                     {readOnly ? (
-                        <span dangerouslySetInnerHTML={{
-                            __html: block.content
-                                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                                .replace(/__(.*?)__/g, '<em>$1</em>')
-                        }} />
+                        <span>{renderInlineMarkdown(block.content)}</span>
                     ) : (
                         block.content
                     )}
@@ -111,11 +108,7 @@ export function ContentBlock({ block, documentId, readOnly = false }: ContentBlo
                     onInput={!readOnly ? handleChange : undefined}
                 >
                     {readOnly ? (
-                        <span dangerouslySetInnerHTML={{
-                            __html: block.content
-                                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                                .replace(/__(.*?)__/g, '<em>$1</em>')
-                        }} />
+                        <span>{renderInlineMarkdown(block.content)}</span>
                     ) : (
                         block.content
                     )}
@@ -260,8 +253,12 @@ export function ContentBlock({ block, documentId, readOnly = false }: ContentBlo
                 financialDiff,
                 growthWinner,
                 wlbWinner,
-                networkSentiment = "85% favor this choice based on Growth" // Mock default
+                networkSentiment, // optional; only shown when the block provides it (no fabricated default)
             } = data;
+
+            // Only a percentage supplied in the block is shown. No number is invented when it is missing.
+            const sentimentMatch = typeof networkSentiment === 'string' ? networkSentiment.match(/(\d{1,3})\s*%/) : null;
+            const sentimentPct = sentimentMatch ? Math.min(100, Number(sentimentMatch[1])) : null;
 
             return (
                 <div className="my-10 space-y-6">
@@ -273,29 +270,32 @@ export function ContentBlock({ block, documentId, readOnly = false }: ContentBlo
                                     AI Verdict
                                 </span>
                                 <span className="px-3 py-1 bg-emerald-500/80 backdrop-blur rounded-full text-xs font-bold flex items-center gap-1">
-                                    <span className="animate-pulse">●</span> Live Network Signal
                                 </span>
                             </div>
                             <h2 className="text-3xl md:text-4xl font-bold mb-2">
                                 {winner} is the Winner
                             </h2>
-                            <p className="text-white/80 text-lg max-w-xl mb-6">
-                                {networkSentiment}
-                            </p>
+                            {networkSentiment && (
+                                <p className="text-white/80 text-lg max-w-xl mb-6">
+                                    {networkSentiment}
+                                </p>
+                            )}
 
-                            {/* Sentiment Bar */}
-                            <div className="bg-black/20 backdrop-blur rounded-full p-1 max-w-md">
-                                <div className="flex justify-between text-[10px] uppercase font-bold text-white/70 mb-1 px-2">
-                                    <span>Community Consensus</span>
-                                    <span>{parseInt(networkSentiment) || 85}% Confidence</span>
+                            {/* Sentiment bar: rendered only when the block supplies a percentage */}
+                            {sentimentPct !== null && (
+                                <div className="bg-black/20 backdrop-blur rounded-full p-1 max-w-md">
+                                    <div className="flex justify-between text-[10px] uppercase font-bold text-white/70 mb-1 px-2">
+                                        <span>Community Consensus</span>
+                                        <span>{sentimentPct}% Confidence</span>
+                                    </div>
+                                    <div className="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+                                        <div
+                                            className="h-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.5)] rounded-full transition-all duration-1000"
+                                            style={{ width: `${sentimentPct}%` }}
+                                        />
+                                    </div>
                                 </div>
-                                <div className="h-2 w-full bg-white/10 rounded-full overflow-hidden">
-                                    <div
-                                        className="h-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.5)] rounded-full transition-all duration-1000"
-                                        style={{ width: `${parseInt(networkSentiment) || 85}%` }}
-                                    />
-                                </div>
-                            </div>
+                            )}
                         </div>
                         {/* Background Decor */}
                         <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2" />

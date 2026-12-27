@@ -1,0 +1,1035 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-27T06:31:32.268Z",
+  "sources": [
+    {
+      "id": "leetcode-compensation",
+      "name": "Software engineer compensation posts (parsed from LeetCode discussions)",
+      "homepage": "https://github.com/0xku/leetcode-compensation",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 kutsav",
+      "repo": "0xku/leetcode-compensation",
+      "commit": "bee4c8fe5f5e3a4a4ee34bb3efe04feacc24ef68",
+      "commitDate": "2026-12-19",
+      "blobSha": "e6bc91a2e936b69421ffd671a4cf71c17f00880e",
+      "sha256": "349b91cc0a732795f86980a423c21ee9967e5f2dc817701e0504e4846eb155e5"
+    }
+  ],
+  "companies": {
+    "google-india": {
+      "careersUrl": "https://www.google.com/about/careers/applications/jobs/results/?location=India",
+      "brand": {
+        "domain": "google.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=google.com&sz=128",
+        "source": "careers-url"
+      },
+      "communityPay": {
+        "source": "leetcode-compensation",
+        "sourceName": "Software engineer compensation posts (parsed from LeetCode discussions)",
+        "sourceUrl": "https://github.com/0xku/leetcode-compensation",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 kutsav",
+        "currency": "INR",
+        "unit": "LPA",
+        "sampleSize": 36,
+        "outliersRemoved": 0,
+        "latestDate": "2026-09-16",
+        "totalLpa": {
+          "p25": 48.5,
+          "median": 74.9,
+          "p75": 85.8
+        },
+        "baseLpa": {
+          "median": 37.8
+        },
+        "medianYoe": 3.5,
+        "roles": [
+          {
+            "role": "SDE 2",
+            "sampleSize": 21,
+            "medianTotalLpa": 79
+          },
+          {
+            "role": "SSE",
+            "sampleSize": 7,
+            "medianTotalLpa": 100
+          },
+          {
+            "role": "SDE 1",
+            "sampleSize": 5,
+            "medianTotalLpa": 49
+          }
+        ]
+      }
+    },
+    "amazon": {
+      "careersUrl": "https://www.amazon.jobs/en/locations/india",
+      "brand": {
+        "domain": "amazon.jobs",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=amazon.jobs&sz=128",
+        "source": "careers-url"
+      },
+      "communityPay": {
+        "source": "leetcode-compensation",
+        "sourceName": "Software engineer compensation posts (parsed from LeetCode discussions)",
+        "sourceUrl": "https://github.com/0xku/leetcode-compensation",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 kutsav",
+        "currency": "INR",
+        "unit": "LPA",
+        "sampleSize": 117,
+        "outliersRemoved": 2,
+        "latestDate": "2026-12-11",
+        "totalLpa": {
+          "p25": 45.5,
+          "median": 60,
+          "p75": 65
+        },
+        "baseLpa": {
+          "median": 42
+        },
+        "medianYoe": 3,
+        "roles": [
+          {
+            "role": "SDE 2",
+            "sampleSize": 72,
+            "medianTotalLpa": 64
+          },
+          {
+            "role": "SDE 1",
+            "sampleSize": 35,
+            "medianTotalLpa": 28
+          }
+        ]
+      }
+    },
+    "microsoft": {
+      "careersUrl": "https://jobs.careers.microsoft.com/global/en/search?q=India",
+      "brand": {
+        "domain": "microsoft.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=microsoft.com&sz=128",
+        "source": "careers-url"
+      },
+      "communityPay": {
+        "source": "leetcode-compensation",
+        "sourceName": "Software engineer compensation posts (parsed from LeetCode discussions)",
+        "sourceUrl": "https://github.com/0xku/leetcode-compensation",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 kutsav",
+        "currency": "INR",
+        "unit": "LPA",
+        "sampleSize": 93,
+        "outliersRemoved": 0,
+        "latestDate": "2026-10-25",
+        "totalLpa": {
+          "p25": 45,
+          "median": 58.3,
+          "p75": 71.8
+        },
+        "baseLpa": {
+          "median": 33
+        },
+        "medianYoe": 4.5,
+        "roles": [
+          {
+            "role": "SDE 2",
+            "sampleSize": 50,
+            "medianTotalLpa": 56.8
+          },
+          {
+            "role": "SSE",
+            "sampleSize": 21,
+            "medianTotalLpa": 73
+          },
+          {
+            "role": "SDE 1",
+            "sampleSize": 11,
+            "medianTotalLpa": 33
+          }
+        ]
+      }
+    },
+    "apple": {
+      "careersUrl": "https://www.apple.com/careers/in/",
+      "brand": {
+        "domain": "apple.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=apple.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "meta": {
+      "careersUrl": "https://www.metacareers.com/jobs/?location=India",
+      "brand": {
+        "domain": "metacareers.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=metacareers.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "netflix": {
+      "careersUrl": "https://jobs.netflix.com/search?location=Mumbai%2C%20India",
+      "brand": {
+        "domain": "netflix.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=netflix.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "stripe": {
+      "careersUrl": "https://stripe.com/jobs/search?l=bengaluru-india",
+      "brand": {
+        "domain": "stripe.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=stripe.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "jane-street": {
+      "careersUrl": "https://www.janestreet.com/join-jane-street/open-roles/",
+      "brand": {
+        "domain": "janestreet.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=janestreet.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "citadel": {
+      "careersUrl": "https://www.citadelsecurities.com/careers/open-opportunities/engineering/?location=Gurugram",
+      "brand": {
+        "domain": "citadelsecurities.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=citadelsecurities.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "openai": {
+      "careersUrl": "https://openai.com/careers/search",
+      "brand": {
+        "domain": "openai.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=openai.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "nvidia-sw": {
+      "careersUrl": "https://www.nvidia.com/en-in/about-nvidia/careers/",
+      "brand": {
+        "domain": "nvidia.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=nvidia.com&sz=128",
+        "source": "override"
+      }
+    },
+    "salesforce": {
+      "careersUrl": "https://www.salesforce.com/company/careers/locations/india/",
+      "brand": {
+        "domain": "salesforce.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=salesforce.com&sz=128",
+        "source": "careers-url"
+      },
+      "communityPay": {
+        "source": "leetcode-compensation",
+        "sourceName": "Software engineer compensation posts (parsed from LeetCode discussions)",
+        "sourceUrl": "https://github.com/0xku/leetcode-compensation",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 kutsav",
+        "currency": "INR",
+        "unit": "LPA",
+        "sampleSize": 50,
+        "outliersRemoved": 1,
+        "latestDate": "2026-12-04",
+        "totalLpa": {
+          "p25": 42.1,
+          "median": 44.8,
+          "p75": 69.8
+        },
+        "baseLpa": {
+          "median": 30
+        },
+        "medianYoe": 3.5,
+        "roles": [
+          {
+            "role": "MTS",
+            "sampleSize": 24,
+            "medianTotalLpa": 43.7
+          },
+          {
+            "role": "SMTS",
+            "sampleSize": 15,
+            "medianTotalLpa": 72
+          },
+          {
+            "role": "MTS 1",
+            "sampleSize": 6,
+            "medianTotalLpa": 24.9
+          }
+        ]
+      }
+    },
+    "bloomberg": {
+      "careersUrl": "https://www.bloomberg.com/company/careers/global-roles/working-at-bloomberg-in-mumbai-pune/",
+      "brand": {
+        "domain": "bloomberg.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=bloomberg.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "linkedin": {
+      "careersUrl": "https://careers.linkedin.com/",
+      "brand": {
+        "domain": "linkedin.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=linkedin.com&sz=128",
+        "source": "careers-url"
+      },
+      "communityPay": {
+        "source": "leetcode-compensation",
+        "sourceName": "Software engineer compensation posts (parsed from LeetCode discussions)",
+        "sourceUrl": "https://github.com/0xku/leetcode-compensation",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 kutsav",
+        "currency": "INR",
+        "unit": "LPA",
+        "sampleSize": 8,
+        "outliersRemoved": 6,
+        "latestDate": "2025-11-01",
+        "totalLpa": {
+          "p25": 62,
+          "median": 62,
+          "p75": 62
+        },
+        "baseLpa": {
+          "median": 38
+        },
+        "medianYoe": 2.7,
+        "roles": [
+          {
+            "role": "SDE",
+            "sampleSize": 8,
+            "medianTotalLpa": 62
+          }
+        ]
+      }
+    },
+    "x-twitter": {
+      "careersUrl": "https://twitter.wd5.myworkdayjobs.com/X",
+      "brand": {
+        "domain": "x.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=x.com&sz=128",
+        "source": "override"
+      }
+    },
+    "kognitos": {
+      "careersUrl": "https://www.kognitos.com/careers/",
+      "brand": {
+        "domain": "kognitos.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=kognitos.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "airbnb": {
+      "careersUrl": "https://careers.airbnb.com/",
+      "brand": {
+        "domain": "airbnb.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=airbnb.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "goldman-sachs": {
+      "careersUrl": "https://www.goldmansachs.com/worldwide/india/careers",
+      "brand": {
+        "domain": "goldmansachs.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=goldmansachs.com&sz=128",
+        "source": "careers-url"
+      },
+      "communityPay": {
+        "source": "leetcode-compensation",
+        "sourceName": "Software engineer compensation posts (parsed from LeetCode discussions)",
+        "sourceUrl": "https://github.com/0xku/leetcode-compensation",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 kutsav",
+        "currency": "INR",
+        "unit": "LPA",
+        "sampleSize": 28,
+        "outliersRemoved": 0,
+        "latestDate": "2026-09-04",
+        "totalLpa": {
+          "p25": 33.1,
+          "median": 36.5,
+          "p75": 41.8
+        },
+        "baseLpa": {
+          "median": 30.5
+        },
+        "medianYoe": 3,
+        "roles": [
+          {
+            "role": "Associate",
+            "sampleSize": 10,
+            "medianTotalLpa": 40.9
+          },
+          {
+            "role": "Analyst",
+            "sampleSize": 8,
+            "medianTotalLpa": 32.9
+          },
+          {
+            "role": "SDE 1",
+            "sampleSize": 7,
+            "medianTotalLpa": 36.5
+          }
+        ]
+      }
+    },
+    "prophecy": {
+      "careersUrl": "https://www.prophecy.ai/careers",
+      "brand": {
+        "domain": "prophecy.ai",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=prophecy.ai&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "oracle": {
+      "careersUrl": "https://www.oracle.com/in/careers/",
+      "brand": {
+        "domain": "oracle.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=oracle.com&sz=128",
+        "source": "careers-url"
+      },
+      "communityPay": {
+        "source": "leetcode-compensation",
+        "sourceName": "Software engineer compensation posts (parsed from LeetCode discussions)",
+        "sourceUrl": "https://github.com/0xku/leetcode-compensation",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 kutsav",
+        "currency": "INR",
+        "unit": "LPA",
+        "sampleSize": 37,
+        "outliersRemoved": 0,
+        "latestDate": "2026-12-11",
+        "totalLpa": {
+          "p25": 38.5,
+          "median": 46,
+          "p75": 61.8
+        },
+        "baseLpa": {
+          "median": 35.8
+        },
+        "medianYoe": 4,
+        "roles": [
+          {
+            "role": "SSE",
+            "sampleSize": 11,
+            "medianTotalLpa": 43
+          },
+          {
+            "role": "SMTS",
+            "sampleSize": 10,
+            "medianTotalLpa": 47.3
+          }
+        ]
+      }
+    },
+    "hackerrank": {
+      "careersUrl": "https://www.hackerrank.com/careers/",
+      "brand": {
+        "domain": "hackerrank.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=hackerrank.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "glance": {
+      "careersUrl": "https://glance.com/careers",
+      "brand": {
+        "domain": "glance.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=glance.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "trellix": {
+      "careersUrl": "https://careers.trellix.com/",
+      "brand": {
+        "domain": "trellix.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=trellix.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "adobe": {
+      "careersUrl": "https://careers.adobe.com/",
+      "brand": {
+        "domain": "adobe.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=adobe.com&sz=128",
+        "source": "careers-url"
+      },
+      "communityPay": {
+        "source": "leetcode-compensation",
+        "sourceName": "Software engineer compensation posts (parsed from LeetCode discussions)",
+        "sourceUrl": "https://github.com/0xku/leetcode-compensation",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 kutsav",
+        "currency": "INR",
+        "unit": "LPA",
+        "sampleSize": 13,
+        "outliersRemoved": 0,
+        "latestDate": "2026-09-19",
+        "totalLpa": {
+          "p25": 39,
+          "median": 58,
+          "p75": 63.3
+        },
+        "baseLpa": {
+          "median": 35
+        },
+        "medianYoe": 4.5,
+        "roles": [
+          {
+            "role": "Computer Scientist 1",
+            "sampleSize": 6,
+            "medianTotalLpa": 63.3
+          }
+        ]
+      }
+    },
+    "atlassian": {
+      "careersUrl": "https://www.atlassian.com/company/careers",
+      "brand": {
+        "domain": "atlassian.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=atlassian.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "uber": {
+      "careersUrl": "https://www.uber.com/in/en/careers/",
+      "brand": {
+        "domain": "uber.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=uber.com&sz=128",
+        "source": "careers-url"
+      },
+      "communityPay": {
+        "source": "leetcode-compensation",
+        "sourceName": "Software engineer compensation posts (parsed from LeetCode discussions)",
+        "sourceUrl": "https://github.com/0xku/leetcode-compensation",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 kutsav",
+        "currency": "INR",
+        "unit": "LPA",
+        "sampleSize": 25,
+        "outliersRemoved": 0,
+        "latestDate": "2026-10-26",
+        "totalLpa": {
+          "p25": 65,
+          "median": 76,
+          "p75": 115
+        },
+        "baseLpa": {
+          "median": 49.7
+        },
+        "medianYoe": 4.5,
+        "roles": [
+          {
+            "role": "SDE 2",
+            "sampleSize": 13,
+            "medianTotalLpa": 70
+          },
+          {
+            "role": "SSE",
+            "sampleSize": 8,
+            "medianTotalLpa": 118.6
+          }
+        ]
+      }
+    },
+    "mongodb": {
+      "careersUrl": "https://www.mongodb.com/company/careers",
+      "brand": {
+        "domain": "mongodb.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=mongodb.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "zoho": {
+      "careersUrl": "https://www.zoho.com/careers/",
+      "brand": {
+        "domain": "zoho.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=zoho.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "postman": {
+      "careersUrl": "https://www.postman.com/company/careers/",
+      "brand": {
+        "domain": "postman.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=postman.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "browserstack": {
+      "careersUrl": "https://www.browserstack.com/careers",
+      "brand": {
+        "domain": "browserstack.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=browserstack.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "freshworks": {
+      "careersUrl": "https://www.freshworks.com/company/careers/",
+      "brand": {
+        "domain": "freshworks.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=freshworks.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "shopify": {
+      "careersUrl": "https://www.shopify.com/careers",
+      "brand": {
+        "domain": "shopify.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=shopify.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "dropbox": {
+      "careersUrl": "https://www.dropbox.com/jobs",
+      "brand": {
+        "domain": "dropbox.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=dropbox.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "snowflake": {
+      "careersUrl": "https://www.snowflake.com/en/company/careers/",
+      "brand": {
+        "domain": "snowflake.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=snowflake.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "databricks": {
+      "careersUrl": "https://www.databricks.com/company/careers/open-positions",
+      "brand": {
+        "domain": "databricks.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=databricks.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "paytm": {
+      "careersUrl": "https://paytm.com/careers",
+      "brand": {
+        "domain": "paytm.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=paytm.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "phonepe": {
+      "careersUrl": "https://www.phonepe.com/careers/",
+      "brand": {
+        "domain": "phonepe.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=phonepe.com&sz=128",
+        "source": "careers-url"
+      },
+      "communityPay": {
+        "source": "leetcode-compensation",
+        "sourceName": "Software engineer compensation posts (parsed from LeetCode discussions)",
+        "sourceUrl": "https://github.com/0xku/leetcode-compensation",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 kutsav",
+        "currency": "INR",
+        "unit": "LPA",
+        "sampleSize": 14,
+        "outliersRemoved": 0,
+        "latestDate": "2026-02-16",
+        "totalLpa": {
+          "p25": 38.8,
+          "median": 48.5,
+          "p75": 79
+        },
+        "baseLpa": {
+          "median": 33.5
+        },
+        "medianYoe": 3.8,
+        "roles": [
+          {
+            "role": "SDE",
+            "sampleSize": 9,
+            "medianTotalLpa": 60
+          }
+        ]
+      }
+    },
+    "razorpay": {
+      "careersUrl": "https://razorpay.com/jobs/",
+      "brand": {
+        "domain": "razorpay.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=razorpay.com&sz=128",
+        "source": "careers-url"
+      },
+      "communityPay": {
+        "source": "leetcode-compensation",
+        "sourceName": "Software engineer compensation posts (parsed from LeetCode discussions)",
+        "sourceUrl": "https://github.com/0xku/leetcode-compensation",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 kutsav",
+        "currency": "INR",
+        "unit": "LPA",
+        "sampleSize": 5,
+        "outliersRemoved": 1,
+        "latestDate": "2026-03-17",
+        "totalLpa": {
+          "p25": 22.8,
+          "median": 33,
+          "p75": 34
+        },
+        "baseLpa": {
+          "median": 19
+        },
+        "medianYoe": 2.5,
+        "roles": []
+      }
+    },
+    "groww": {
+      "careersUrl": "https://groww.in/careers",
+      "brand": {
+        "domain": "groww.in",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=groww.in&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "zerodha": {
+      "careersUrl": "https://careers.zerodha.com/",
+      "brand": {
+        "domain": "zerodha.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=zerodha.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "cred": {
+      "careersUrl": "https://careers.cred.club/",
+      "brand": {
+        "domain": "cred.club",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=cred.club&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "meesho": {
+      "careersUrl": "https://meesho.jobs/",
+      "brand": {
+        "domain": "meesho.jobs",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=meesho.jobs&sz=128",
+        "source": "careers-url"
+      },
+      "communityPay": {
+        "source": "leetcode-compensation",
+        "sourceName": "Software engineer compensation posts (parsed from LeetCode discussions)",
+        "sourceUrl": "https://github.com/0xku/leetcode-compensation",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 kutsav",
+        "currency": "INR",
+        "unit": "LPA",
+        "sampleSize": 6,
+        "outliersRemoved": 0,
+        "latestDate": "2026-12-07",
+        "totalLpa": {
+          "p25": 29,
+          "median": 35.8,
+          "p75": 56.8
+        },
+        "baseLpa": {
+          "median": 27.8
+        },
+        "medianYoe": 3.3,
+        "roles": []
+      }
+    },
+    "tcs-digital": {
+      "careersUrl": "https://www.tcs.com/careers/india",
+      "brand": {
+        "domain": "tcs.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=tcs.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "qualcomm": {
+      "careersUrl": "https://qualcomm.wd1.myworkdayjobs.com/External",
+      "brand": {
+        "domain": "qualcomm.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=qualcomm.com&sz=128",
+        "source": "override"
+      },
+      "communityPay": {
+        "source": "leetcode-compensation",
+        "sourceName": "Software engineer compensation posts (parsed from LeetCode discussions)",
+        "sourceUrl": "https://github.com/0xku/leetcode-compensation",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 kutsav",
+        "currency": "INR",
+        "unit": "LPA",
+        "sampleSize": 14,
+        "outliersRemoved": 0,
+        "latestDate": "2026-11-11",
+        "totalLpa": {
+          "p25": 30.5,
+          "median": 42,
+          "p75": 44.3
+        },
+        "baseLpa": {
+          "median": 22.7
+        },
+        "medianYoe": 2.3,
+        "roles": [
+          {
+            "role": "SSE",
+            "sampleSize": 5,
+            "medianTotalLpa": 42
+          }
+        ]
+      }
+    },
+    "texas-instruments": {
+      "careersUrl": "https://careers.ti.com/india/",
+      "brand": {
+        "domain": "ti.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=ti.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "nvidia-hw": {
+      "careersUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+      "brand": {
+        "domain": "nvidia.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=nvidia.com&sz=128",
+        "source": "override"
+      }
+    },
+    "intel": {
+      "careersUrl": "https://www.intel.com/content/www/us/en/jobs/locations/india.html",
+      "brand": {
+        "domain": "intel.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=intel.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "amd": {
+      "careersUrl": "https://www.amd.com/en/corporate/careers.html",
+      "brand": {
+        "domain": "amd.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=amd.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "arm": {
+      "careersUrl": "https://careers.arm.com/locations/india",
+      "brand": {
+        "domain": "arm.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=arm.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "broadcom": {
+      "careersUrl": "https://www.broadcom.com/company/careers",
+      "brand": {
+        "domain": "broadcom.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=broadcom.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "synopsys": {
+      "careersUrl": "https://www.synopsys.com/careers/global/south-asia/india.html",
+      "brand": {
+        "domain": "synopsys.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=synopsys.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "cadence": {
+      "careersUrl": "https://www.cadence.com/en_US/home/company/careers/india.html",
+      "brand": {
+        "domain": "cadence.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=cadence.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "micron": {
+      "careersUrl": "https://in.micron.com/about/careers",
+      "brand": {
+        "domain": "micron.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=micron.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "nxp": {
+      "careersUrl": "https://www.nxp.com/company/about-nxp/careers",
+      "brand": {
+        "domain": "nxp.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=nxp.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "bosch-ece": {
+      "careersUrl": "https://www.bosch.in/careers/",
+      "brand": {
+        "domain": "bosch.in",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=bosch.in&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "tata-elxsi": {
+      "careersUrl": "https://www.tataelxsi.com/careers",
+      "brand": {
+        "domain": "tataelxsi.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=tataelxsi.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "ltts": {
+      "careersUrl": "https://www.ltts.com/careers",
+      "brand": {
+        "domain": "ltts.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=ltts.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "bel": {
+      "careersUrl": "https://bel-india.in/careers/",
+      "brand": {
+        "domain": "bel-india.in",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=bel-india.in&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "siemens-energy": {
+      "careersUrl": "https://www.siemens-energy.com/global/en/company/jobs.html",
+      "brand": {
+        "domain": "siemens-energy.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=siemens-energy.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "abb": {
+      "careersUrl": "https://new.abb.com/careers/",
+      "brand": {
+        "domain": "abb.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=abb.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "schneider": {
+      "careersUrl": "https://www.se.com/in/en/about-us/careers/overview.jsp",
+      "brand": {
+        "domain": "se.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=se.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "tata-power": {
+      "careersUrl": "https://www.tatapower.com/careers/",
+      "brand": {
+        "domain": "tatapower.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=tatapower.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "lt-electrical": {
+      "careersUrl": "https://www.larsentoubro.com/corporate/careers/",
+      "brand": {
+        "domain": "larsentoubro.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=larsentoubro.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "ntpc": {
+      "careersUrl": "https://careers.ntpc.co.in/",
+      "brand": {
+        "domain": "ntpc.co.in",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=ntpc.co.in&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "powergrid": {
+      "careersUrl": "https://www.powergrid.in/job-opportunities",
+      "brand": {
+        "domain": "powergrid.in",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=powergrid.in&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "bhel": {
+      "careersUrl": "https://careers.bhel.in/bhel/jsp/index.jsp",
+      "brand": {
+        "domain": "bhel.in",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=bhel.in&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "boeing": {
+      "careersUrl": "https://jobs.boeing.com/location/india-jobs/",
+      "brand": {
+        "domain": "boeing.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=boeing.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "airbus": {
+      "careersUrl": "https://www.airbus.com/en/working-at-airbus-in-india",
+      "brand": {
+        "domain": "airbus.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=airbus.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "isro": {
+      "careersUrl": "https://www.isro.gov.in/Careers.html",
+      "brand": {
+        "domain": "isro.gov.in",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=isro.gov.in&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "tata-motors": {
+      "careersUrl": "https://www.tatamotors.com/careers/",
+      "brand": {
+        "domain": "tatamotors.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=tatamotors.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "mahindra": {
+      "careersUrl": "https://www.mahindra.com/careers",
+      "brand": {
+        "domain": "mahindra.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=mahindra.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "bosch-auto": {
+      "careersUrl": "https://www.bosch.in/careers/",
+      "brand": {
+        "domain": "bosch.in",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=bosch.in&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "lnt": {
+      "careersUrl": "https://www.larsentoubro.com/corporate/careers/",
+      "brand": {
+        "domain": "larsentoubro.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=larsentoubro.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "tata-steel": {
+      "careersUrl": "https://www.tatasteel.com/careers/",
+      "brand": {
+        "domain": "tatasteel.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=tatasteel.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "ongc": {
+      "careersUrl": "https://www.ongcindia.com/wps/wcm/connect/en/career/",
+      "brand": {
+        "domain": "ongcindia.com",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=ongcindia.com&sz=128",
+        "source": "careers-url"
+      }
+    },
+    "hal": {
+      "careersUrl": "https://hal-india.co.in/Career/M__171",
+      "brand": {
+        "domain": "hal-india.co.in",
+        "logoUrl": "https://www.google.com/s2/favicons?domain=hal-india.co.in&sz=128",
+        "source": "careers-url"
+      }
+    }
+  }
+}

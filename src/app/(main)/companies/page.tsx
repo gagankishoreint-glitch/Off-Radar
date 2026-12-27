@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from 'react';
-import { COMPANIES, Company, Major, Level, ALL_DOMAINS, ALL_ROLE_TYPES } from '@/lib/company-data';
+import { COMPANIES, Company, Major, Level, ALL_DOMAINS } from '@/lib/company-data';
 import { useUserStore } from '@/store/use-user-store';
 import { useCurrencyStore } from '@/store/use-currency-store';
 import { convertSalary } from '@/lib/currency';
-import { ChevronDown, ChevronUp, Bookmark, Star, MapPin, Building2, GraduationCap, Briefcase, Filter, X, Users, TrendingUp, Clock, Search, Heart, ArrowUpRight } from 'lucide-react';
+import { CompanyLogo } from '@/components/companies/company-logo';
+import { getApplyUrl, getCompanyEnrichment } from '@/lib/company-enrichment';
+import { ChevronDown, ChevronUp, MapPin, Building2, Filter, X, Users, TrendingUp, Clock, Search, Heart, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 
 export default function CompaniesPage() {
@@ -304,7 +306,8 @@ function CompanyCard({
     onToggleWishlist: () => void;
 }) {
     // Smart Apply Link Logic
-    const applyLink = company.careersUrl || `https://www.google.com/search?q=${encodeURIComponent(company.name + ' careers india')}`;
+    const applyLink = getApplyUrl(company);
+    const logoUrl = getCompanyEnrichment(company.id)?.brand?.logoUrl;
     const { currency } = useCurrencyStore();
 
     return (
@@ -314,6 +317,7 @@ function CompanyCard({
                 <div className="flex items-start justify-between gap-4 mb-3">
                     <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
+                            <CompanyLogo name={company.name} logoUrl={logoUrl} size={24} />
                             <h3 className="text-lg font-bold text-foreground truncate hover:underline">{company.name}</h3>
                             {company.internFriendly && (
                                 <span className="px-1.5 py-0.5 text-[10px] font-medium rounded bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 shrink-0">

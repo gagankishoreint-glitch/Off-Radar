@@ -1,54 +1,40 @@
-// AI-Powered Resume Analysis API
-// Provides deep analysis using Vertex AI Gemini
-
 import { NextRequest, NextResponse } from 'next/server';
 import { geminiClient } from '@/lib/ai/gemini-client';
+import { guardAIRequest } from '@/lib/server/ai-guard';
+import { jsonError, readJsonBody, serverError } from '@/lib/server/http';
+import { parseAnalyzeRequest } from '@/lib/ai/validation';
 
-export async function POST(req: NextRequest) {
+export async function POST(request: NextRequest) {
+    const guard = await guardAIRequest(request);
+    if (!guard.ok) return guard.response;
+
+    const body = await readJsonBody(request);
+    if (!body.ok) return body.response;
+
+    const parsed = parseAnalyzeRequest(body.body);
+    if (!parsed.ok) return jsonError(400, parsed.error);
+    const { resumeText, targetRole, targetCompany } = parsed.value;
+
     try {
-        const body = await req.json();
-        const { resumeText, targetRole, targetCompany } = body;
+        const analysis = await geminiClient.analyzeResume(resumeText);
 
-        if (!resumeText) {
-            return NextResponse.json({ error: 'Resume text is required' }, { status: 400 });
-        }
-
-        // Check if AI is configured
-        if (!geminiClient.configured) {
-            return NextResponse.json({
-                error: 'AI features not configured. Please set up Google Cloud credentials.',
-                configured: false
-            }, { status: 503 });
-        }
-
-        // Perform AI analysis
-        const analysis = await geminiClient.analyzeDocument(resumeText, 'resume');
-
-        // Enhance prompt with target role/company if provided
-        let recommendations = '';
+        let recommendations: string | null = null;
         if (targetRole || targetCompany) {
-            const enhancementPrompt = `Given this resume analysis and targeting ${targetRole || 'a software role'} at ${targetCompany || 'top tech companies'}, provide 3 specific actionable improvements:
+            const prompt = `Given this resume analysis and a target of ${targetRole ?? 'a software role'} at ${targetCompany ?? 'a top tech company'}, give 3 specific, actionable improvements. Respond with concrete changes, not generic advice.
 
-Resume Analysis:
+<analysis>
 ${JSON.stringify(analysis, null, 2)}
-
-Respond with specific changes to make, not generic advice.`;
-
-            recommendations = await geminiClient.generateText(enhancementPrompt, { temperature: 0.5 });
+</analysis>`;
+            recommendations = (await geminiClient.generateText(prompt, { temperature: 0.5 })) || null;
         }
 
         return NextResponse.json({
             success: true,
             analysis,
-            recommendations: recommendations || null,
+            recommendations,
             timestamp: new Date().toISOString(),
         });
-
     } catch (error) {
-        console.error('[AI Resume Analysis] Error:', error);
-        return NextResponse.json({
-            error: 'AI analysis failed',
-            details: error instanceof Error ? error.message : 'Unknown error'
-        }, { status: 500 });
+        return serverError('AI Resume Analysis', error);
     }
 }

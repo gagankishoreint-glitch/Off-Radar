@@ -1,4 +1,5 @@
 import { ATS_MAPPING, ATSSystem } from './ats-data';
+import { containsTerm, countTerm } from './text-match';
 
 export interface ProjectDescriptor {
     title: string;
@@ -57,8 +58,8 @@ export function analyzeResume(text: string, targetCompany: string, requiredKeywo
     };
 
     // --- 1. Keyword Analysis ---
-    const foundKeywords = requiredKeywords.filter(k => lowerText.includes(k.toLowerCase()));
-    const missingKeywords = requiredKeywords.filter(k => !lowerText.includes(k.toLowerCase()));
+    const foundKeywords = requiredKeywords.filter(k => containsTerm(lowerText, k));
+    const missingKeywords = requiredKeywords.filter(k => !containsTerm(lowerText, k));
 
     const keywordScore = requiredKeywords.length > 0
         ? (foundKeywords.length / requiredKeywords.length) * 100
@@ -70,9 +71,9 @@ export function analyzeResume(text: string, targetCompany: string, requiredKeywo
     // Look for a "Projects" header and try to parsing chunks after it
     // Simplistic heuristic: regex to find standard project section, then split by bullet points
     const projects: ProjectDescriptor[] = [];
-    if (lowerText.includes('projects') || lowerText.includes('personal projects')) {
+    if (containsTerm(lowerText, 'projects') || containsTerm(lowerText, 'personal projects')) {
         // Mock extraction for MVP (Real NER would be used here)
-        if (lowerText.includes('built') || lowerText.includes('developed') || lowerText.includes('created')) {
+        if (['built', 'developed', 'created'].some(verb => containsTerm(lowerText, verb))) {
             projects.push({
                 title: "Detected Project: Full Stack Application/Tool",
                 tech: foundKeywords.slice(0, 3),
@@ -87,7 +88,7 @@ export function analyzeResume(text: string, targetCompany: string, requiredKeywo
     // Heuristic: Check for common job titles
     const commonTitles = ['software engineer', 'developer', 'intern', 'analyst', 'manager'];
     commonTitles.forEach(title => {
-        if (lowerText.includes(title)) {
+        if (containsTerm(lowerText, title)) {
             // Only add if unique roughly
             if (!experience.some(e => e.role.toLowerCase().includes(title))) {
                 experience.push({
@@ -95,7 +96,7 @@ export function analyzeResume(text: string, targetCompany: string, requiredKeywo
                     company: "Detected Role",
                     duration: "Unknown Duration",
                     achievements: ["Achievement 1 detected", "Achievement 2 detected"],
-                    gapAlert: lowerText.includes('impact') || lowerText.includes('%') ? undefined : "Missing quantified metrics (e.g. 'Improved X by Y%')"
+                    gapAlert: containsTerm(lowerText, 'impact') || lowerText.includes('%') ? undefined : "Missing quantified metrics (e.g. 'Improved X by Y%')"
                 });
             }
         }
@@ -110,7 +111,7 @@ export function analyzeResume(text: string, targetCompany: string, requiredKeywo
 
     foundKeywords.forEach(k => {
         // Simple heuristic: if mentioned > 2 times, proficient
-        const count = (lowerText.match(new RegExp(k.toLowerCase(), 'g')) || []).length;
+        const count = countTerm(lowerText, k);
         if (count >= 2) {
             techStack.proficient.push(k);
         } else {

@@ -12,6 +12,9 @@ export interface CareerFitScore {
     recommendation: string;
 }
 
+// Offer.ctc is annual CTC in lakhs per annum (LPA), e.g. 20 for 20 LPA.
+const SALARY_CAP_LPA = 50;
+
 export function calculateCareerFit(offer: Offer, preferences: {
     salaryWeight: number; // 0-1
     learningWeight: number;
@@ -20,7 +23,8 @@ export function calculateCareerFit(offer: Offer, preferences: {
     riskTolerance: number; // 0-1, higher = more willing to take risks
 }): CareerFitScore {
     // Normalize preferences
-    const total = preferences.salaryWeight + preferences.learningWeight + preferences.wlbWeight + preferences.brandWeight;
+    const rawTotal = preferences.salaryWeight + preferences.learningWeight + preferences.wlbWeight + preferences.brandWeight;
+    const total = rawTotal > 0 ? rawTotal : 1; // avoids NaN when every weight is zero (the score then becomes 0)
     const weights = {
         salary: preferences.salaryWeight / total,
         learning: preferences.learningWeight / total,
@@ -29,7 +33,7 @@ export function calculateCareerFit(offer: Offer, preferences: {
     };
 
     // Calculate individual scores (0-100)
-    const salaryScore = Math.min(100, (offer.ctc / 50000) * 100); // Cap at 50L
+    const salaryScore = Math.max(0, Math.min(100, (offer.ctc / SALARY_CAP_LPA) * 100));
 
     // Learning score based on company type (heuristic)
     const learningScore = offer.company.toLowerCase().includes('google') ? 95 :

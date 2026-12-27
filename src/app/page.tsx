@@ -3,14 +3,12 @@
 import Link from "next/link";
 import { Radar, Sun, Moon, DollarSign, Zap, Target } from "lucide-react";
 import { useTheme } from "@/store/use-theme-store";
-import { useUserStore } from "@/store/use-user-store";
 
 import AuthModal from "@/components/auth/AuthModal";
 import { useState } from "react";
 
 export default function LandingPage() {
     const { theme, toggleTheme } = useTheme();
-    const userCount = useUserStore(state => state.getUserCount());
     const [showAuthModal, setShowAuthModal] = useState(false);
 
     return (
@@ -67,8 +65,8 @@ export default function LandingPage() {
                         <div className="flex flex-col items-center space-y-8 text-center">
                             {/* Badge with Live User Count */}
                             <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-muted rounded-full text-sm">
-                                <span className="text-purple-600 font-semibold">{userCount.toLocaleString()}+</span>
-                                <span className="text-muted-foreground">Students utilizing community intelligence</span>
+                                <span className="text-purple-600 font-semibold">Built for students</span>
+                                <span className="text-muted-foreground">comparing real offers, not headline CTC</span>
                             </div>
 
                             <h1 className="font-heading font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[1.1]">

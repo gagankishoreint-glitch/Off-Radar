@@ -3,6 +3,10 @@ import { Offer, RealityInsight, OfferPriorities } from '@/types/off-radar';
 import { Block } from '@/types/editor';
 import { COMPANIES, Company } from '@/lib/company-data';
 import { CurrencyCode, convertSalary, getConvertedValue, formatValue } from '@/lib/currency';
+import { estimateNewRegimeTax } from '@/lib/tax';
+
+const pctChange = (from: number, to: number): string =>
+    from > 0 ? `${(((to - from) * 100) / from).toFixed(0)}%` : 'n/a';
 
 export function generateRealityPage(offerA: Offer, offerB: Offer, priorities: OfferPriorities, currency: CurrencyCode = 'INR'): Block[] {
     const blocks: Block[] = [];
@@ -52,33 +56,36 @@ export function generateRealityPage(offerA: Offer, offerB: Offer, priorities: Of
     // --- 2. Financial Truth (Detailed Breakdown) ---
     add('heading-2', 'The Financial Truth');
     add('paragraph', "Don't be fooled by the high CTC. Here is what hits your bank account.");
+    add('paragraph', 'Estimate: new tax regime (FY 2026-27) with the ₹75,000 standard deduction. Excludes employee PF, professional tax and ESOP vesting timing.');
 
+    // Units: offer CTC is in LPA (lakhs per annum). Tax is estimated with the new-regime
+    // slabs in lib/tax.ts. Base/bonus heuristics apply when the user has not entered them.
     const calculateBreakdown = (offer: Offer, company?: Company) => {
-        const ctc = offer.ctc || 0;
-        // Heuristic Assumptions for India Market
-        const base = offer.base || ctc * 0.6;
-        const bonus = offer.hasBonus ? ctc * 0.15 : 0;
-        const esop = offer.hasBonus ? ctc * 0.15 : ctc * 0.05; // Standard 5-15% stock component
+        const ctcLpa = offer.ctc || 0;
+        const baseLpa = offer.base || ctcLpa * 0.6;
+        const bonusLpa = offer.hasBonus ? ctcLpa * 0.15 : 0;
+        const esopLpa = offer.hasBonus ? ctcLpa * 0.15 : ctcLpa * 0.05; // Standard 5-15% stock component
 
-        // Approx In Hand logic used for monthly calc
-        const taxableIncome = base + bonus;
-        // Conservative tax estimate: 20% effective rate for <20L, 25% for >20L
-        const taxRate = taxableIncome > 20 ? 0.25 : 0.20;
-        const monthlyInHandLPA = (taxableIncome * (1 - taxRate)); // Annual In Hand in LPA
+        const tax = estimateNewRegimeTax((baseLpa + bonusLpa) * 100_000);
+        const annualInHandLpa = tax.takeHomeInr / 100_000;
 
         return {
-            base,
-            bonus,
-            esop,
-            monthlyLPA: monthlyInHandLPA
+            base: baseLpa,
+            bonus: bonusLpa,
+            esop: esopLpa,
+            annualInHandLpa,
+            monthlyInHandInr: tax.takeHomeMonthlyInr,
+            taxEstimate: tax,
+            company,
         };
     };
 
     const financeA = calculateBreakdown(offerA, companyA);
     const financeB = calculateBreakdown(offerB, companyB);
 
-    const getMonthly = (valLPA: number) => {
-        const annual = getConvertedValue(valLPA, currency);
+    // Input is annual in-hand in LPA; output is the monthly figure in the chosen currency.
+    const getMonthly = (annualLpa: number) => {
+        const annual = getConvertedValue(annualLpa, currency);
         return formatValue(annual / 12, currency) + '/mo';
     };
 
@@ -87,7 +94,7 @@ export function generateRealityPage(offerA: Offer, offerB: Offer, priorities: Of
         { label: 'Base Pay', valueA: convertSalary(financeA.base, currency), valueB: convertSalary(financeB.base, currency) },
         { label: 'Variable/Bonus', valueA: convertSalary(financeA.bonus, currency), valueB: convertSalary(financeB.bonus, currency) },
         { label: 'Paper Money (Stocks)', valueA: convertSalary(financeA.esop, currency), valueB: convertSalary(financeB.esop, currency) },
-        { label: 'Real Monthly In-hand', valueA: getMonthly(financeA.monthlyLPA), valueB: getMonthly(financeB.monthlyLPA), highlight: true }
+        { label: 'Real Monthly In-hand', valueA: getMonthly(financeA.annualInHandLpa), valueB: getMonthly(financeB.annualInHandLpa), highlight: true }
     ];
 
     const comparisonData = JSON.stringify({
@@ -186,9 +193,9 @@ export function generateRealityPage(offerA: Offer, offerB: Offer, priorities: Of
 
     const verdictData = JSON.stringify({
         winner,
-        financialDiff: financeA.monthlyLPA > financeB.monthlyLPA ?
-            `${offerA.company} gives ~${((financeA.monthlyLPA - financeB.monthlyLPA) * 100 / financeB.monthlyLPA).toFixed(0)}% more cash in-hand.` :
-            `${offerB.company} gives ~${((financeB.monthlyLPA - financeA.monthlyLPA) * 100 / financeA.monthlyLPA).toFixed(0)}% more cash in-hand.`,
+        financialDiff: financeA.annualInHandLpa >= financeB.annualInHandLpa ?
+            `${offerA.company} gives ~${pctChange(financeB.annualInHandLpa, financeA.annualInHandLpa)} more cash in-hand.` :
+            `${offerB.company} gives ~${pctChange(financeA.annualInHandLpa, financeB.annualInHandLpa)} more cash in-hand.`,
         growthWinner: scoreA > scoreB ? `${offerA.company} matches your learning priority better.` : `${offerB.company} matches your learning priority better.`,
         wlbWinner: companyA?.culture.wlb === 'Green' ? `${offerA.company} is the safer bet for WLB.` : `${offerB.company} is likely better for stress-free work.`,
         networkSentiment: `Based on your priorities, ${winner} scores ${Math.abs(scoreA - scoreB).toFixed(1)} points higher in our weighted matrix.`

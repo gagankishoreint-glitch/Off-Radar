@@ -35,6 +35,9 @@ const DEFAULT_DOCUMENT: Document = {
     updatedAt: Date.now(),
 };
 
+// Bumps updatedAt whenever a document's content changes.
+const touch = (doc: Document): Document => ({ ...doc, updatedAt: Date.now() });
+
 export const useDocumentStore = create<DocumentState>()(
     persist(
         (set, get) => ({
@@ -62,12 +65,16 @@ export const useDocumentStore = create<DocumentState>()(
             },
 
             updateDocument: (id, updates) => {
-                set((state) => ({
-                    documents: {
-                        ...state.documents,
-                        [id]: { ...state.documents[id], ...updates }
-                    }
-                }));
+                set((state) => {
+                    const existing = state.documents[id];
+                    if (!existing) return state; // unknown id: never create a partial document
+                    return {
+                        documents: {
+                            ...state.documents,
+                            [id]: { ...existing, ...updates, updatedAt: updates.updatedAt ?? Date.now() }
+                        }
+                    };
+                });
             },
 
             deleteDocument: (id) => {
@@ -93,14 +100,16 @@ export const useDocumentStore = create<DocumentState>()(
                     };
 
                     const blocks = [...doc.blocks];
-                    const index = afterBlockId ? blocks.findIndex(b => b.id === afterBlockId) : blocks.length - 1;
+                    // Insert after the given block; if it is missing, append at the end instead of the top.
+                    const afterIndex = afterBlockId ? blocks.findIndex(b => b.id === afterBlockId) : -1;
+                    const index = afterIndex === -1 ? blocks.length - 1 : afterIndex;
 
                     blocks.splice(index + 1, 0, newBlock);
 
                     return {
                         documents: {
                             ...state.documents,
-                            [documentId]: { ...doc, blocks }
+                            [documentId]: touch({ ...doc, blocks })
                         }
                     };
                 });
@@ -118,7 +127,7 @@ export const useDocumentStore = create<DocumentState>()(
                     return {
                         documents: {
                             ...state.documents,
-                            [documentId]: { ...doc, blocks }
+                            [documentId]: touch({ ...doc, blocks })
                         }
                     };
                 });
@@ -134,7 +143,7 @@ export const useDocumentStore = create<DocumentState>()(
                     return {
                         documents: {
                             ...state.documents,
-                            [documentId]: { ...doc, blocks }
+                            [documentId]: touch({ ...doc, blocks })
                         }
                     };
                 });
@@ -157,7 +166,7 @@ export const useDocumentStore = create<DocumentState>()(
                     return {
                         documents: {
                             ...state.documents,
-                            [documentId]: { ...doc, blocks: newBlocks }
+                            [documentId]: touch({ ...doc, blocks: newBlocks })
                         }
                     };
                 });
@@ -166,7 +175,10 @@ export const useDocumentStore = create<DocumentState>()(
         }),
         {
             name: 'offradar-storage',
+            version: 1,
             storage: createJSONStorage(() => localStorage),
+            // Version 0 had no version field. Its shape is unchanged, so migration only needs to keep the data.
+            migrate: (persisted) => persisted as DocumentState,
         }
     )
 );

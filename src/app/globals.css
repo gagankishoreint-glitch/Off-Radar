@@ -39,8 +39,8 @@
     --ring: 0 0% 9%;
 
     --radius: 0.5rem;
-    --font-sans: 'Inter', sans-serif;
-    --font-heading: 'Plus Jakarta Sans', sans-serif;
+    --font-sans: 'Inter Variable', 'Inter', sans-serif;
+    --font-heading: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', sans-serif;
   }
 
   .dark {

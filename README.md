@@ -62,33 +62,44 @@ There is no unified system that helps students compare opportunities using **rea
 - **Context-Aware Insights**  
   AI knows your resume and offers to give tailored advice
 
-> **Note**: AI features require Firebase/GCP setup (optional). App works fully without it. See [`docs/FIREBASE_SETUP.md`](docs/FIREBASE_SETUP.md)
+> **Note**: AI features require Firebase and Google Cloud setup (optional). The app works fully without them. AI routes need a signed-in user and are rate-limited. See [`docs/FIREBASE_SETUP.md`](docs/FIREBASE_SETUP.md).
 
 
 
 ## Tech Stack:
 
-- **Next.js 14 (App Router)**
+- **Next.js 16 (App Router)** on React 18
 - **Tailwind CSS**
-- **Zustand**
-- **Firebase** (Auth, Firestore) - Optional
-- **Google Cloud Vertex AI** (Gemini) - Optional
+- **Zustand** (local persistence, versioned with migrations)
+- **Firebase Auth** (client sign-in; ID tokens verified on the server) - Optional
+- **Google Cloud Vertex AI** (Gemini, via `@google/genai`) - Optional
 - **Vercel**
-- **Gemini**
-- **Google Drive**
 
 
 
 ##  Local Development:
 
+Requires Node.js 22 (see `.nvmrc`).
+
 ```bash
-git clone https://github.com/your-username/off-radar.git
-cd off-radar
+git clone https://github.com/gagankishoreint-glitch/Off-Radar.git
+cd Off-Radar
 npm install
 npm run dev
 ```
 
 **Access**: http://localhost:3000
+
+`npm run dev` and `npm run build` copy the PDF.js worker into `public/` first (`scripts/copy-pdf-worker.mjs`). Fonts are bundled from npm, so the build does not fetch Google Fonts.
+
+### Scripts
+
+| Command | What it does |
+|---------|--------------|
+| `npm run typecheck` | TypeScript check (`tsc --noEmit`) |
+| `npm run lint` | ESLint (Next.js rules) |
+| `npm test` | Unit tests (Vitest + jsdom) in `tests/unit` |
+| `npm run build` | Production build |
 
 ### Enable AI Features (Optional)
 1. Follow the [Firebase Setup Guide](docs/FIREBASE_SETUP.md)
@@ -101,7 +112,8 @@ npm run dev
 
 - [Architecture](docs/ARCHITECTURE.md) - System design and data flow
 - [Firebase Setup](docs/FIREBASE_SETUP.md) - Enable AI features (10 min setup)
-- [API Documentation](docs/API.md) - Available endpoints *(coming soon)*
+- [API Reference](docs/API.md) - Endpoints, auth, and limits
+- [Vercel Setup](docs/VERCEL_SETUP.md) - Production environment variables
 
 ---
 

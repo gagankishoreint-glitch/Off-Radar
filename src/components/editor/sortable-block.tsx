@@ -26,7 +26,7 @@ export function SortableBlock({ block, documentId }: SortableBlockProps) {
         transition,
         opacity: isDragging ? 0.5 : 1,
         zIndex: isDragging ? 999 : 'auto',
-        position: 'relative' as 'relative', // cast for types
+        position: 'relative' as const, // literal type for CSSProperties
     };
 
     return (

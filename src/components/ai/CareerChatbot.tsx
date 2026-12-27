@@ -5,6 +5,10 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { Send, Bot, User } from 'lucide-react';
+import { authorizedFetch } from '@/lib/api/authorized-fetch';
+
+// Keep in sync with the server limit (LIMITS.historyItems in lib/ai/validation.ts).
+const MAX_HISTORY_MESSAGES = 12;
 
 interface Message {
     role: 'user' | 'assistant';
@@ -54,22 +58,34 @@ export default function CareerChatbot({ context }: CareerChatbotProps) {
         setIsLoading(true);
 
         try {
-            const response = await fetch('/api/ai/career-chat', {
+            // messages[0] is the local greeting, so it is skipped. Only the most recent turns are sent.
+            const history = messages
+                .slice(1)
+                .slice(-MAX_HISTORY_MESSAGES)
+                .map(({ role, content }) => ({ role, content }));
+
+            const response = await authorizedFetch('/api/ai/career-chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     message: input,
-                    conversationHistory: messages,
+                    conversationHistory: history,
                     context,
                 }),
             });
 
-            const data = await response.json();
+            const data = await response.json().catch(() => ({} as { error?: string; response?: string }));
 
             if (!response.ok) {
                 if (response.status === 503) {
                     setAiAvailable(false);
-                    throw new Error('AI features not configured. Please follow the setup guide in docs/FIREBASE_SETUP.md');
+                    throw new Error('AI features are not configured on this server.');
+                }
+                if (response.status === 401) {
+                    throw new Error('Sign in to use the AI advisor.');
+                }
+                if (response.status === 429) {
+                    throw new Error('You are sending messages too quickly. Wait a moment and try again.');
                 }
                 throw new Error(data.error || 'Failed to get response');
             }
