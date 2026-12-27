@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect, type MutableRefObject } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Upload, FileText, CheckCircle2, AlertTriangle, XCircle, Search, Sparkles, ArrowRight, Loader2, Download, Building2, Target, ChevronRight, Check, X, ArrowLeft, RefreshCw, Globe, HelpCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -138,6 +138,29 @@ const COMPANIES_DB = {
     }
 };
 
+interface RoleDefinition {
+    title: string;
+    hardSkills: string[];
+    softSkills?: string[];
+    keywords: string[];
+}
+
+interface ScanTimers {
+    progress?: ReturnType<typeof setInterval>;
+    scan?: ReturnType<typeof setTimeout>;
+    result?: ReturnType<typeof setTimeout>;
+}
+
+const MAX_RESUME_BYTES = 5 * 1024 * 1024;
+
+function clearScanTimers(ref: MutableRefObject<ScanTimers>) {
+    const timers = ref.current;
+    if (timers.progress) clearInterval(timers.progress);
+    if (timers.scan) clearTimeout(timers.scan);
+    if (timers.result) clearTimeout(timers.result);
+    ref.current = {};
+}
+
 type AnalysisState = {
     result: AnalysisResult | null;
     targetRoleTitle: string;
@@ -160,9 +183,20 @@ export default function ResumeScannerPage() {
     const [analysis, setAnalysis] = useState<AnalysisState | null>(null);
     const [isUploading, setIsUploading] = useState(false);
 
+    const scanTimers = useRef<ScanTimers>({});
+
+    // Stop any running scan when the page unmounts.
+    useEffect(() => () => clearScanTimers(scanTimers), []);
+
     const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (!file) return;
+
+        if (file.size > MAX_RESUME_BYTES) {
+            alert('That file is larger than 5 MB. Upload a smaller file or paste the text.');
+            e.target.value = '';
+            return;
+        }
 
         setIsUploading(true);
 
@@ -170,7 +204,8 @@ export default function ResumeScannerPage() {
             if (file.type === 'application/pdf' || file.name.endsWith('.pdf')) {
                 // Client-side PDF parsing using PDF.js
                 const pdfjsLib = await import('pdfjs-dist');
-                pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
+                // Served from /public; scripts/copy-pdf-worker.mjs copies the worker that matches pdfjs-dist.
+                pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
 
                 const arrayBuffer = await file.arrayBuffer();
                 const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
@@ -202,8 +237,10 @@ export default function ResumeScannerPage() {
                     method: 'POST',
                     body: formData
                 });
-                const data = await res.json();
-                if (data.text) {
+                const data = await res.json().catch(() => ({} as { text?: string; error?: string }));
+                if (!res.ok) {
+                    alert(data.error || 'Could not read that DOCX file.');
+                } else if (data.text) {
                     setResumeText(data.text);
                 } else {
                     alert("Could not extract text from DOCX file.");
@@ -222,40 +259,46 @@ export default function ResumeScannerPage() {
     const handleStartScan = () => {
         if (!resumeText.trim() || !selectedCompany || !selectedRole) return;
 
+        const companyData = COMPANIES_DB[selectedCompany];
+        const roles: Record<string, RoleDefinition> = companyData.roles;
+        const roleData = roles[selectedRole];
+        if (!roleData) return;
+        const allKeywords = [...roleData.hardSkills, ...roleData.keywords];
+
+        clearScanTimers(scanTimers);
         setStatus('scanning');
         setScanProgress(0);
 
-        const companyData = COMPANIES_DB[selectedCompany];
-        // @ts-ignore
-        const roleData = companyData.roles[selectedRole];
-        const allKeywords = [...roleData.hardSkills, ...roleData.keywords];
-
-        // Simulate Scanning Progress with Real Analysis
+        // Simulated progress bar; the analysis itself runs once at the end.
         let currentProgress = 0;
-        const interval = setInterval(() => {
+        scanTimers.current.progress = setInterval(() => {
             currentProgress += 1.5;
             setScanProgress(Math.min(currentProgress, 99));
         }, 30);
 
-        setTimeout(() => {
-            clearInterval(interval);
+        scanTimers.current.scan = setTimeout(() => {
+            clearScanTimers(scanTimers);
             setScanProgress(100);
 
-            // RUN REAL ANALYSIS
-            const result = analyzeResume(resumeText, companyData.name, allKeywords);
-
-            setAnalysis({
-                result,
-                targetRoleTitle: roleData.title,
-                targetCompanyName: companyData.name,
-                keywordsList: allKeywords
-            });
-
-            setTimeout(() => setStatus('results'), 500);
+            try {
+                const result = analyzeResume(resumeText, companyData.name, allKeywords);
+                setAnalysis({
+                    result,
+                    targetRoleTitle: roleData.title,
+                    targetCompanyName: companyData.name,
+                    keywordsList: allKeywords
+                });
+                scanTimers.current.result = setTimeout(() => setStatus('results'), 500);
+            } catch (error) {
+                console.error('[Resume Scanner] Analysis failed:', error);
+                setStatus('idle');
+                alert('We could not analyze this resume. Please try again.');
+            }
         }, 2000);
     };
 
     const fullReset = () => {
+        clearScanTimers(scanTimers);
         setResumeText('');
         setStatus('idle');
         setAnalysis(null);
@@ -268,8 +311,8 @@ export default function ResumeScannerPage() {
     // Helper to get current role data safely
     const getCurrentRoleData = () => {
         if (selectedCompany && selectedRole) {
-            // @ts-ignore
-            return COMPANIES_DB[selectedCompany].roles[selectedRole];
+            const roles: Record<string, RoleDefinition> = COMPANIES_DB[selectedCompany].roles;
+            return roles[selectedRole] ?? null;
         }
         return null;
     };
@@ -330,8 +373,7 @@ export default function ResumeScannerPage() {
                                     >
                                         <h4 className="text-sm font-medium text-muted-foreground">Select Role</h4>
                                         <div className="space-y-2">
-                                            {/* @ts-ignore */}
-                                            {Object.entries(COMPANIES_DB[selectedCompany].roles).map(([roleKey, role]: [string, any]) => (
+                                            {Object.entries<RoleDefinition>(COMPANIES_DB[selectedCompany].roles).map(([roleKey, role]) => (
                                                 <button
                                                     key={roleKey}
                                                     onClick={() => setSelectedRole(roleKey)}

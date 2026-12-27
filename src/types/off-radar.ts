@@ -5,7 +5,7 @@ export interface Offer {
     id: string;
     company: string;
     role: string;
-    ctc: number; // e.g. 2000000 for 20LPA
+    ctc: number; // annual CTC in lakhs per annum (LPA), e.g. 20 for 20 LPA
     location: string;
     type: EmploymentType;
     workMode: WorkMode;

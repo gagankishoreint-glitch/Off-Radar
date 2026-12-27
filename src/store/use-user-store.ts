@@ -12,13 +12,9 @@ interface UserState {
     wishlist: string[]; // company IDs for wishlist
     readLater: string[]; // document IDs for comparisons
 
-    // User count
-    totalUsers: number; // Total users who created accounts
-
     // Actions
     login: (username: string, email: string, isGuest?: boolean) => void;
     logout: () => void;
-    getUserCount: () => number;
 
     // Saved companies
     toggleSavedCompany: (companyId: string) => void;
@@ -43,13 +39,7 @@ export const useUserStore = create<UserState>()(
             savedCompanies: [],
             wishlist: [],
             readLater: [],
-            totalUsers: 1127, // Starting count (growing community)
-
             login: (username, email, isGuest = false) => {
-                if (!isGuest) {
-                    // Increment user count for real accounts
-                    set((state) => ({ totalUsers: state.totalUsers + 1 }));
-                }
                 set({ isLoggedIn: true, username, email, isGuest });
 
                 // If switching from guest to regular user or vice versa, 
@@ -106,10 +96,16 @@ export const useUserStore = create<UserState>()(
 
             isReadLater: (documentId) => get().readLater.includes(documentId),
 
-            getUserCount: () => get().totalUsers
         }),
         {
             name: 'user-storage',
+            version: 1,
+            // v0 stored a fabricated `totalUsers` counter. It is dropped on migration.
+            migrate: (persisted) => {
+                const state = { ...(persisted as Record<string, unknown>) };
+                delete state.totalUsers;
+                return state as unknown as UserState;
+            },
             storage: createJSONStorage(() => {
                 if (typeof window === 'undefined') return sessionStorage;
 

@@ -1,21 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
-import { cn } from "@/lib/utils";
 import { AuthProvider } from "@/contexts/AuthContext";
 
-const inter = Inter({
-    subsets: ["latin"],
-    variable: "--font-sans",
-    display: 'swap',
-});
-
-const jakarta = Plus_Jakarta_Sans({
-    subsets: ["latin"],
-    variable: "--font-heading",
-    display: 'swap',
-    weight: ['400', '500', '600', '700', '800']
-});
+// Fonts are bundled from npm (fontsource) so builds do not depend on fonts.googleapis.com.
 
 export const metadata: Metadata = {
     title: "Off-Radar | The Real Truth About Tech Salaries & Job Offers",
@@ -34,11 +23,7 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" suppressHydrationWarning className="dark">
-            <body suppressHydrationWarning className={cn(
-                "min-h-screen bg-background font-sans antialiased",
-                inter.variable,
-                jakarta.variable
-            )}>
+            <body suppressHydrationWarning className="min-h-screen bg-background font-sans antialiased">
                 <AuthProvider>
                     {children}
                 </AuthProvider>

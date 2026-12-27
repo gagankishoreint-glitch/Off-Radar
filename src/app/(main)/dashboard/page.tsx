@@ -13,18 +13,30 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useUserStore } from "@/store/use-user-store";
+import { useHydrated } from "@/hooks/use-hydrated";
 
+// The dashboard accepts either a Firebase account or the local session created on /login.
+// Both are shown in the nav, so both must reach this page.
 export default function DashboardPage() {
     const { user, loading } = useAuth();
+    const localSession = useUserStore((state) => state.isLoggedIn);
+    const localName = useUserStore((state) => state.username);
     const router = useRouter();
 
+    // Local storage is only readable in the browser; wait for hydration so server and client markup match.
+    const hydrated = useHydrated();
+
+    const ready = hydrated && !loading;
+    const signedIn = Boolean(user) || localSession;
+
     useEffect(() => {
-        if (!loading && !user) {
+        if (ready && !signedIn) {
             router.push('/');
         }
-    }, [user, loading, router]);
+    }, [ready, signedIn, router]);
 
-    if (loading || !user) {
+    if (!ready || !signedIn) {
         return (
             <div className="min-h-screen pt-20 flex items-center justify-center">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
@@ -76,7 +88,7 @@ export default function DashboardPage() {
             {/* Header */}
             <div className="mb-8">
                 <h1 className="text-3xl font-bold text-white mb-2">
-                    Welcome back, {user.displayName?.split(' ')[0] || 'User'}! 👋
+                    Welcome back, {user?.displayName?.split(' ')[0] || localName || 'there'}! 👋
                 </h1>
                 <p className="text-white/60">
                     Track your career progress and manage your applications

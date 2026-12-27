@@ -8,6 +8,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useCurrencyStore } from '@/store/use-currency-store';
 import { CURRENCIES, convertSalary, formatValue } from '@/lib/currency';
+import { useHydrated } from '@/hooks/use-hydrated';
+
+const NEGOTIATION_TIPS = [
+    "Equity is often the most negotiable part of a Tier 1 offer.",
+    "Ask for a 'Relocation Bonus' if standard joining bonus is capped.",
+    "Always negotiate on base salary first; it compounds with hikes.",
+    "Check if the ESOP vesting schedule is back-loaded (e.g., 10-20-30-40).",
+];
 
 export default function CalculatorPage() {
     const [selectedCompanyId, setSelectedCompanyId] = useState<string>('');
@@ -49,15 +57,10 @@ export default function CalculatorPage() {
     }, [ctc, bonus, selectedCompany]);
 
     // Negotiation Tip Generator
-    const negotiationTip = useMemo(() => {
-        const tips = [
-            "Equity is often the most negotiable part of a Tier 1 offer.",
-            "Ask for a 'Relocation Bonus' if standard joining bonus is capped.",
-            "Always negotiate on base salary first; it compounds with hikes.",
-            "Check if the ESOP vesting schedule is back-loaded (e.g., 10-20-30-40)."
-        ];
-        return tips[Math.floor(Math.random() * tips.length)];
-    }, []);
+    // Server markup and first client render show the first tip; a random one is shown after hydration.
+    const hydrated = useHydrated();
+    const [tipIndex] = useState(() => Math.floor(Math.random() * NEGOTIATION_TIPS.length));
+    const negotiationTip = NEGOTIATION_TIPS[hydrated ? tipIndex : 0];
 
     // Logic
     const calculateInHand = () => {

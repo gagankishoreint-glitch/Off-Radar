@@ -9,6 +9,7 @@ import { useUserStore } from '@/store/use-user-store';
 import { cn } from '@/lib/utils';
 import { useCurrencyStore } from '@/store/use-currency-store';
 import { convertSalary, getConvertedValue, formatValue } from '@/lib/currency';
+import { renderInlineMarkdown } from '@/lib/inline-markdown';
 
 // ...
 
@@ -303,7 +304,7 @@ export default function CompanyDetailPage() {
                                     <ul className="space-y-3">
                                         {company.detailedAnalysis.pros.map((item, i) => (
                                             <li key={i} className="text-sm text-muted-foreground leading-relaxed">
-                                                <span dangerouslySetInnerHTML={{ __html: item.replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>') }} />
+                                                <span>{renderInlineMarkdown(item, 'text-foreground')}</span>
                                             </li>
                                         ))}
                                     </ul>
@@ -317,7 +318,7 @@ export default function CompanyDetailPage() {
                                     <ul className="space-y-3">
                                         {company.detailedAnalysis.cons.map((item, i) => (
                                             <li key={i} className="text-sm text-muted-foreground leading-relaxed">
-                                                <span dangerouslySetInnerHTML={{ __html: item.replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground">$1</strong>') }} />
+                                                <span>{renderInlineMarkdown(item, 'text-foreground')}</span>
                                             </li>
                                         ))}
                                     </ul>
@@ -332,7 +333,7 @@ export default function CompanyDetailPage() {
                                 <div className="grid md:grid-cols-3 gap-4">
                                     {company.detailedAnalysis.recentDevelopments.map((item, i) => (
                                         <div key={i} className="bg-muted p-4 rounded-lg text-sm">
-                                            <span dangerouslySetInnerHTML={{ __html: item.replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground block mb-1">$1</strong>') }} />
+                                            <span>{renderInlineMarkdown(item, 'text-foreground block mb-1')}</span>
                                         </div>
                                     ))}
                                 </div>

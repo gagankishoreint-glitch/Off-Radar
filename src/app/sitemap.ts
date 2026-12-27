@@ -1,7 +1,10 @@
 import { MetadataRoute } from 'next';
 
+// Set NEXT_PUBLIC_SITE_URL per deployment (for example a custom domain or a preview URL).
+const DEFAULT_SITE_URL = 'https://off-radar.vercel.app';
+
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://off-radar.com'; // Replace with actual domain in production or env var
+    const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, '');
 
     return [
         {

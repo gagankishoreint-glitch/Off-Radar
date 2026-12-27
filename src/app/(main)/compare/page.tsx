@@ -217,8 +217,7 @@ export default function ComparePage() {
         const fullOfferA = { ...offerA, id: 'a' } as Offer;
         const fullOfferB = { ...offerB, id: 'b' } as Offer;
 
-        // Pass priorities to the engine (we'll update generateRealityPage signature next)
-        const blocks = generateRealityPage(fullOfferA, fullOfferB, priorities);
+        const blocks = generateRealityPage(fullOfferA, fullOfferB, priorities, currency);
         const title = `${fullOfferA.company} vs ${fullOfferB.company}`;
         const docId = createDocument(title);
         updateDocument(docId, { blocks });

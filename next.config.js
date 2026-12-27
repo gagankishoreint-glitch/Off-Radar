@@ -1,3 +1,5 @@
+const isDev = process.env.NODE_ENV !== 'production';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
@@ -6,12 +8,10 @@ const nextConfig = {
                 protocol: 'https',
                 hostname: 'images.unsplash.com',
             },
-            {
-                protocol: 'http',
-                hostname: 'localhost',
-            },
+            // Local image hosts are for development only.
+            ...(isDev ? [{ protocol: 'http', hostname: 'localhost' }] : []),
         ],
-    }
+    },
 };
 
 module.exports = nextConfig;
