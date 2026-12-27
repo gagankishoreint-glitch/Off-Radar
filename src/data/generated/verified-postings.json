@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-27T06:40:10.741Z",
+  "companies": {},
+  "boards": [
+    {
+      "companyId": "stripe",
+      "ats": "greenhouse",
+      "token": "stripe",
+      "status": "unreachable",
+      "fetched": 0,
+      "internships": 0,
+      "verified": 0,
+      "checkedAt": "2026-12-27T06:40:10.741Z",
+      "error": "ECONNRESET"
+    },
+    {
+      "companyId": "airbnb",
+      "ats": "greenhouse",
+      "token": "airbnb",
+      "status": "unreachable",
+      "fetched": 0,
+      "internships": 0,
+      "verified": 0,
+      "checkedAt": "2026-12-27T06:40:10.741Z",
+      "error": "ECONNRESET"
+    },
+    {
+      "companyId": "databricks",
+      "ats": "greenhouse",
+      "token": "databricks",
+      "status": "unreachable",
+      "fetched": 0,
+      "internships": 0,
+      "verified": 0,
+      "checkedAt": "2026-12-27T06:40:10.741Z",
+      "error": "ECONNRESET"
+    },
+    {
+      "companyId": "dropbox",
+      "ats": "greenhouse",
+      "token": "dropbox",
+      "status": "unreachable",
+      "fetched": 0,
+      "internships": 0,
+      "verified": 0,
+      "checkedAt": "2026-12-27T06:40:10.741Z",
+      "error": "ECONNRESET"
+    },
+    {
+      "companyId": "netflix",
+      "ats": "lever",
+      "token": "netflix",
+      "status": "unconfirmed",
+      "fetched": 0,
+      "internships": 0,
+      "verified": 0,
+      "checkedAt": "2026-12-27T06:40:10.741Z"
+    },
+    {
+      "companyId": "openai",
+      "ats": "ashby",
+      "token": "openai",
+      "status": "unconfirmed",
+      "fetched": 0,
+      "internships": 0,
+      "verified": 0,
+      "checkedAt": "2026-12-27T06:40:10.741Z"
+    }
+  ]
+}
