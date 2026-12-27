@@ -1,0 +1,45 @@
+name: Verify job postings
+
+# Checks internship postings against public job boards and publishes only verified ones.
+# Runs weekly and on demand. The runner needs internet access to the job boards.
+on:
+  schedule:
+    - cron: "30 3 * * 1" # Mondays 03:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify-postings-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify postings
+        run: node scripts/jobs/verify.mjs
+
+      - name: Show board status
+        run: cat docs/JOBS_REPORT.md
+
+      - name: Commit verified snapshot if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/generated/verified-postings.json docs/JOBS_REPORT.md
+          if git diff --cached --quiet; then
+            echo "No change to the verified snapshot."
+          else
+            # The snapshot includes a run timestamp, so this commits on every run where any posting or status changed.
+            git commit -m "Update verified job postings"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

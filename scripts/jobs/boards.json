@@ -1,0 +1,11 @@
+{
+  "_comment": "Job boards to verify. A board publishes only when confirmed is true. Greenhouse boards are also checked against the company name returned by the board API. Lever and Ashby tokens must be confirmed by hand (set confirmed to true after checking the board belongs to the company). Tokens are candidates until the first live run confirms them.",
+  "boards": [
+    { "companyId": "stripe", "ats": "greenhouse", "token": "stripe", "confirmed": false },
+    { "companyId": "airbnb", "ats": "greenhouse", "token": "airbnb", "confirmed": false },
+    { "companyId": "databricks", "ats": "greenhouse", "token": "databricks", "confirmed": false },
+    { "companyId": "dropbox", "ats": "greenhouse", "token": "dropbox", "confirmed": false },
+    { "companyId": "netflix", "ats": "lever", "token": "netflix", "confirmed": false },
+    { "companyId": "openai", "ats": "ashby", "token": "openai", "confirmed": false }
+  ]
+}
